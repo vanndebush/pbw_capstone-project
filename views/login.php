@@ -1,14 +1,38 @@
 <?php
-  $username = 'root';
-  $password = 'root';
-  $login_status = null;
+  session_start();
+
+  include '../config/connection.php';
+
+  if (isset($_SESSION['username'])) {
+    header('location: admin.php');
+    exit;
+  }
+
+  $login_status = $_SESSION['login_status'] ?? null;
+
+  unset($_SESSION['login_status']);
 
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username_input = trim($_POST['username'] ?? '');
     $password_input = trim($_POST['password'] ?? '');
+    $username = $username_input;
+    $password = md5($password_input);
+    $statement = $conn->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
 
-    if ($username_input === $username && $password_input === $password) $login_status = 'valid';
-    else $login_status = 'invalid';
+    $statement->bind_param('ss', $username, $password);
+    $statement->execute();
+    $hasil = $statement->get_result();
+    $row = $hasil->fetch_array(MYSQLI_ASSOC);
+
+    if (!empty($row)) {
+      $_SESSION['username'] = $username;
+      header('location: admin.php');
+      exit;
+    } else {
+      $_SESSION['login_status'] = 'invalid';
+      header('location: login.php');
+      exit;
+    }
   }
 ?>
 
@@ -28,8 +52,8 @@
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body class="bg-body-tertiary">
-  <!-- ! S: card container -->
   <section id="login" class="login h-100">
+    <!-- ! S: card container -->
     <div class="container h-100">
       <div class="row h-100 justify-content-center align-items-center">
         <div class="col-8">
@@ -56,18 +80,14 @@
         </div>
       </div>
     </div>
-    <?php if ($login_status === 'valid') : ?>
-      <div class="alert alert-success text-center position-fixed top-0 end-0 mt-3 me-3" role="alert">
-        <p class="mb-0">Valid username and password</p>
-      </div>
-    <?php endif ?>
-    <?php if ($login_status === 'invalid') : ?>
-      <div class="alert alert-danger text-center position-fixed top-0 end-0 mt-3 me-3" role="alert">
-        <p class="mb-0">Invalid username or password</p>
-      </div>
-    <?php endif ?>
+    <!-- ! E: card container -->
   </section>
-  <!-- ! E: card container -->
+
+  <?php if ($login_status === 'invalid') : ?>
+    <div class="alert alert-danger text-center position-fixed top-0 end-0 mt-3 me-3" role="alert">
+      <p class="mb-0">Invalid username or password</p>
+    </div>
+  <?php endif ?>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   <script src="../assets/js/login.js"></script>
