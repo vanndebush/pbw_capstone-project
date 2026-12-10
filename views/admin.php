@@ -38,7 +38,7 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle text-dark fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><?= strtoupper($_SESSION['username']); ?></a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="logout.php">Logout</a></li> 
+              <li><a class="dropdown-item" href="../handlers/logout.php">Logout</a></li> 
             </ul>
           </li>
         </ul>
