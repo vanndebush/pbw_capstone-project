@@ -1,3 +1,7 @@
+<?php
+  include 'config/connection.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +15,7 @@
   <link rel="manifest" href="assets/favicon/site.webmanifest">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="light-theme">
   <!-- ! S: navbar -->
@@ -79,66 +84,25 @@
         </div>
       </div>
       <div class="row justify-content-center row-gap-4 column-gap-0">
-        <div class="col-12 col-sm-6 col-md-4">
-          <div class="card">
-            <img src="assets/images/thumbnails/1.jpg" class="card-img-top img-fluid" alt="Morning Routine & Coffee">
-            <div class="card-body">
-              <h5 class="card-title">Morning Routine & Coffee</h5>
-              <p class="card-text">Starting the day with a warm cup of coffee and fresh thoughts written down in my cozy journal every single morning with great joy...</p>
-            </div>
-            <div class="card-footer">
-              <small class="text-body-secondary">Last updated 3 mins ago</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4">
-          <div class="card">
-            <img src="assets/images/thumbnails/2.jpg" class="card-img-top img-fluid" alt="Weekend Adventure">
-            <div class="card-body">
-              <h5 class="card-title">Weekend Adventure</h5>
-              <p class="card-text">Exploring hidden paths around the old town during a quiet weekend getaway, capturing lovely moments and scenery in my travel book...</p>
-            </div>
-            <div class="card-footer">
-              <small class="text-body-secondary">Last updated 5 days ago</small>
+        <?php
+          $query = 'SELECT * FROM articles ORDER BY tanggal DESC';
+          $articles = $conn->query($query);
+
+          while($article = $articles->fetch_assoc()) :
+        ?>
+          <div class="col-12 col-sm-6 col-md-4">
+            <div class="card">
+              <img src="assets/images/thumbnails/<?= $article['gambar']; ?>" class="card-img-top img-fluid" alt="<?= $article['judul']; ?>">
+              <div class="card-body">
+                <h5 class="card-title"><?= $article['judul']; ?></h5>
+                <p class="card-text"><?= $article['isi']; ?></p>
+              </div>
+              <div class="card-footer text-end">
+                <small class="text-body-secondary"><?= $article['tanggal']; ?></small>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4">
-          <div class="card">
-            <img src="assets/images/thumbnails/3.jpg" class="card-img-top img-fluid" alt="Reflection & Heart Notes">
-            <div class="card-body">
-              <h5 class="card-title">Reflection & Heart Notes</h5>
-              <p class="card-text">Writing down personal reflections and daily lessons using a trusty pen, finding inner peace and new goals with simple notes daily...</p>
-            </div>
-            <div class="card-footer">
-              <small class="text-body-secondary">Last updated 1 month ago</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4">
-          <div class="card">
-            <img src="assets/images/thumbnails/4.jpg" class="card-img-top img-fluid" alt="Modern Technology">
-            <div class="card-body">
-              <h5 class="card-title">Modern Technology</h5>
-              <p class="card-text">Exploring software development trends and building modern web apps using clean code structures to tackle major technical problems...</p>
-            </div>
-            <div class="card-footer">
-              <small class="text-body-secondary">Last updated 1 month ago</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4">
-          <div class="card">
-            <img src="assets/images/thumbnails/5.jpg" class="card-img-top img-fluid" alt="Healthy Nutrition">
-            <div class="card-body">
-              <h5 class="card-title">Healthy Nutrition</h5>
-              <p class="card-text">Discovering delicious recipes and fresh organic ingredients to prepare wholesome meals that support a balanced vibrant daily life...</p>
-            </div>
-            <div class="card-footer">
-              <small class="text-body-secondary">Last updated 1 month ago</small>
-            </div>
-          </div>
-        </div>
+        <?php endwhile; ?>
       </div>
     </div>
   </section>
