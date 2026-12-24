@@ -1,4 +1,4 @@
-<?php 
+<?php
   function image_upload($file) {
     $upload_ok = 1;
     $result = array();

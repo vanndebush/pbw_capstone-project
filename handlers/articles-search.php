@@ -2,7 +2,7 @@
   include '../config/connection.php';
 
   $keyword = $_POST['keyword'];
-  $query = "SELECT * FROM articles WHERE judul LIKE ? || isi LIKE ? || tanggal LIKE ? || username LIKE ? ORDER BY tanggal DESC";
+  $query = 'SELECT * FROM articles WHERE judul LIKE ? || isi LIKE ? || tanggal LIKE ? || username LIKE ? ORDER BY tanggal DESC';
 
   $statement = $conn->prepare($query);
   $search = "%$keyword%";

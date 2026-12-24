@@ -40,9 +40,6 @@
             <a class="nav-link" href="#schedule">Schedule</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#profile">Profile</a>
-          </li>
-          <li class="nav-item">
             <a class="nav-link" href="views/login.php" target="_blank">Login</a>
           </li>
           <li class="nav-item ms-md-4">
@@ -266,57 +263,6 @@
   </section>
   <!-- ! E: schedule -->
 
-  <!-- ! S: profile -->
-  <section id="profile" class="profile py-4 bg-body-tertiary">
-    <div class="container">
-      <div class="row mb-3">
-        <div class="col">
-          <h2 class="text-center display-6 fw-bold">Profile</h2>
-        </div>
-      </div>
-      <div class="row justify-content-center align-items-center">
-        <div class="col-8 col-md-4 colmd text-center mb-2">
-          <img src="assets/images/profile-picture.jpg" alt="Bevann Stivens" class="img-fluid rounded-circle w-50 shadow-lg text-center d-inline d-lg-inline d-md-none">
-          <img src="assets/images/profile-picture.jpg" alt="Bevann Stivens" class="img-fluid rounded-circle w-100 shadow-lg text-center d-none d-lg-none d-md-inline">
-        </div>
-        <div class="col-12 col-md-7 col-xl-5">
-          <h3 class="text-center d-block d-md-none">Bevann Stivens</h3>
-          <h5 class="text-start d-none d-md-block">Bevann Stivens</h5>
-          <table class="table">
-            <tbody>
-              <tr class="table-light">
-                <th scope="row" class="fw-bold">NIM</th>
-                <td>:</td>
-                <td>A11.2025.16562</td>
-              </tr>
-              <tr class="table-light">
-                <th scope="row" class="fw-bold">Major</th>
-                <td>:</td>
-                <td>Informatics Engineering</td>
-              </tr>
-              <tr class="table-light">
-                <th scope="row" class="fw-bold">Email</th>
-                <td>:</td>
-                <td>111202516562@mhs.dinus.ac.id</td>
-              </tr>
-              <tr class="table-light">
-                <th scope="row" class="fw-bold">Phone</th>
-                <td>:</td>
-                <td>+62 813 3772 7723</td>
-              </tr>
-              <tr class="table-light">
-                <th scope="row" class="fw-bold">Address</th>
-                <td>:</td>
-                <td>Dusun Ampelgading RT 004/RW 006, Kec. Bandungan, Kab. Semarang</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- ! E: profile -->
-
   <!-- ! S: footer -->
   <footer class="p-4">
     <ul class="d-flex list-unstyled justify-content-center column-gap-3 m-2">
@@ -327,10 +273,6 @@
       <li>
         <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h1 d-block d-md-none" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
         <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h2 d-none d-md-block" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
-      </li>
-      <li>
-        <a href="https://wa.me/6281337727723" target="_blank" class="text-black h1 d-block d-md-none" title="Text me on WhatsApp"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://wa.me/6281337727723" target="_blank" class="text-black h2 d-none d-md-block" title="Text me on WhatsApp"><i class="bi bi-whatsapp"></i></a>
       </li>
     </ul>
     <p class="mb-0 text-center small">&copy; 2026 Bevann Stivens. All Rights Reserved.</p>

@@ -36,7 +36,6 @@ const setTheme = isDark => {
   const articles = document.getElementById('articles');
   const gallery = document.getElementById('gallery');
   const schedule = document.getElementById('schedule');
-  const profile = document.getElementById('profile');
   const footer = document.querySelector('footer');
 
   document.body.classList.toggle('dark-theme', isDark);
@@ -81,10 +80,6 @@ const setTheme = isDark => {
     card.classList.toggle('text-bg-light', !isDark);
   });
   schedule.querySelectorAll('.card-header').forEach(cardHeader => cardHeader.classList.toggle('text-black', isDark));
-
-  profile.classList.toggle('bg-dark-subtle', isDark);
-  profile.classList.toggle('text-black', isDark);
-  profile.classList.toggle('bg-body-tertiary', !isDark);
 
   footer.classList.toggle('bg-dark', isDark);
   footer.classList.toggle('text-light', isDark);

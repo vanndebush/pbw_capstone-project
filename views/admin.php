@@ -76,10 +76,6 @@
         <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h1 d-block d-md-none" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
         <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h2 d-none d-md-block" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
       </li>
-      <li>
-        <a href="https://wa.me/6281337727723" target="_blank" class="text-black h1 d-block d-md-none" title="Text me on WhatsApp"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://wa.me/6281337727723" target="_blank" class="text-black h2 d-none d-md-block" title="Text me on WhatsApp"><i class="bi bi-whatsapp"></i></a>
-      </li>
     </ul>
     <p class="mb-0 text-center small">&copy; 2026 Bevann Stivens. All Rights Reserved.</p>
   </footer>

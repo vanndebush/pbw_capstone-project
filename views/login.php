@@ -17,7 +17,7 @@
     $password_input = trim($_POST['password'] ?? '');
     $username = $username_input;
     $password = md5($password_input);
-    $statement = $conn->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
+    $statement = $conn->prepare('SELECT * FROM users WHERE username = ? AND password = ?');
 
     $statement->bind_param('ss', $username, $password);
     $statement->execute();
