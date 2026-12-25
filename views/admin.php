@@ -1,7 +1,18 @@
 <?php
   session_start();
+
+  if (!isset($_SESSION['username'])) {
+    header('location: login.php');
+    exit;
+  }
+
   include '../config/connection.php';
-  if (!isset($_SESSION['username'])) header('location: login.php');
+  include '../helpers/functions.php';
+
+  $pages = ['dashboard', 'articles'];
+  $page = $_GET['page'] ?? 'dashboard';
+
+  if (!in_array($page, $pages, true)) $page = 'dashboard';
 ?>
 
 <!DOCTYPE html>
@@ -24,20 +35,20 @@
   <!-- ! S: navbar -->
   <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#hero">My Daily Journal</a>
+      <a class="navbar-brand fw-bold" href="../index.php">My Daily Journal</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-nav" aria-controls="navbar-nav" aria-expanded="false" aria-label="toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbar-nav">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item">
-            <a class="nav-link <?= ($_GET['page'] ?? 'dashboard') === 'dashboard' ? 'fw-bold' : 'fw-normal'; ?>" href="admin.php?page=dashboard">Dashboard</a>
+            <a class="nav-link <?= $page === 'dashboard' ? 'fw-bold' : 'fw-normal'; ?>" href="admin.php?page=dashboard">Dashboard</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link <?= ($_GET['page'] ?? '') === 'articles' ? 'fw-bold' : 'fw-normal'; ?>" href="admin.php?page=articles">Articles</a>
+            <a class="nav-link <?= $page === 'articles' ? 'fw-bold' : 'fw-normal'; ?>" href="admin.php?page=articles">Articles</a>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle text-dark fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><?= strtoupper($_SESSION['username']); ?></a>
+            <a class="nav-link dropdown-toggle text-dark fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><?= e(strtoupper($_SESSION['username'])); ?></a>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="../handlers/logout.php">Logout</a></li> 
             </ul>
@@ -51,16 +62,9 @@
   <!-- ! S: content -->
   <section id="content" class="content p-4 flex-grow-1">
     <div class="container">
-      <?php
-        if (isset($_GET['page'])) {
-          $page = $_GET['page'];
-        } else {
-          $page = 'dashboard';
-        }
-        echo '<h4 class="lead display-6">' . strtoupper($page) . '</h4>';
-        echo '<hr class="border-bottom border-secondary-subtle">';
-        include($page . '.php');
-      ?>
+      <h4 class="lead display-6"><?= strtoupper($page); ?></h4>
+      <hr class="border-bottom border-secondary-subtle">
+      <?php include $page . '.php'; ?>
     </div>
   </section>
   <!-- ! E: content -->

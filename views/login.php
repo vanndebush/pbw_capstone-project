@@ -13,26 +13,24 @@
   unset($_SESSION['login_status']);
 
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username_input = trim($_POST['username'] ?? '');
-    $password_input = trim($_POST['password'] ?? '');
-    $username = $username_input;
-    $password = md5($password_input);
-    $statement = $conn->prepare('SELECT * FROM users WHERE username = ? AND password = ?');
+    $username = trim($_POST['username'] ?? '');
+    $password = trim($_POST['password'] ?? '');
 
-    $statement->bind_param('ss', $username, $password);
-    $statement->execute();
-    $hasil = $statement->get_result();
-    $row = $hasil->fetch_array(MYSQLI_ASSOC);
+    $stmt = $conn->prepare('SELECT * FROM users WHERE username = ?');
+    $stmt->bind_param('s', $username);
+    $stmt->execute();
+    $user = $stmt->get_result()->fetch_assoc();
 
-    if (!empty($row)) {
-      $_SESSION['username'] = $username;
+    if ($user && password_verify($password, $user['password'])) {
+      session_regenerate_id(true);
+      $_SESSION['username'] = $user['username'];
       header('location: admin.php');
       exit;
-    } else {
-      $_SESSION['login_status'] = 'invalid';
-      header('location: login.php');
-      exit;
     }
+
+    $_SESSION['login_status'] = 'invalid';
+    header('location: login.php');
+    exit;
   }
 ?>
 

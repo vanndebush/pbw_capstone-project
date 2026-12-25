@@ -41,12 +41,12 @@
               <input type="text" id="judul" class="form-control" name="judul" placeholder="Tuliskan judul artikel" required>
             </div>
             <div class="mb-3">
-              <label for="isi">Isi:</label>
+              <label for="isi" class="form-label">Isi:</label>
               <textarea id="isi" class="form-control" placeholder="Tuliskan isi artikel" name="isi" required></textarea>
             </div>
             <div class="mb-3">
               <label for="gambar" class="form-label">Gambar:</label>
-              <input type="file" id="gambar" class="form-control" name="gambar">
+              <input type="file" id="gambar" class="form-control" name="gambar" accept="image/jpeg,image/png,image/gif">
             </div>
           </div>
           <div class="modal-footer">
@@ -85,91 +85,71 @@
 <?php
   include '../handlers/image-upload.php';
 
+  $articles_url = 'admin.php?page=articles';
+
+  function find_article_image($conn, $id) {
+    $stmt = $conn->prepare('SELECT gambar FROM articles WHERE id = ?');
+    $stmt->bind_param('i', $id);
+    $stmt->execute();
+    $article = $stmt->get_result()->fetch_assoc();
+
+    return $article['gambar'] ?? '';
+  }
+
   if (isset($_POST['store'])) {
-    $judul = $_POST['judul'];
-    $isi = $_POST['isi'];
-    $tanggal = date('Y-m-d H:i:s');
-    $username = $_SESSION['username'];
-    $gambar = '';
-    $nama_gambar = $_FILES['gambar']['name'];
+    $id = (int) ($_POST['id'] ?? 0);
+    $judul = trim($_POST['judul'] ?? '');
+    $isi = trim($_POST['isi'] ?? '');
+    $has_new_image = ($_FILES['gambar']['name'] ?? '') !== '';
+    $old_image = $id > 0 ? find_article_image($conn, $id) : '';
+    $gambar = $old_image;
 
-    if ($nama_gambar !== '') {
-      $upload_check = image_upload($_FILES['gambar']);
+    if ($judul === '' || $isi === '') alert_and_redirect('Judul dan isi wajib diisi.', $articles_url);
 
-      if ($upload_check['status']) {
-        $gambar = $upload_check['message'];
+    if ($has_new_image) {
+      $upload = upload_image($_FILES['gambar']);
+
+      if (!$upload['status']) alert_and_redirect($upload['message'], $articles_url);
+
+      $gambar = $upload['file_name'];
+    }
+
+    try {
+      if ($id > 0) {
+        $stmt = $conn->prepare('UPDATE articles SET judul = ?, isi = ?, gambar = ? WHERE id = ?');
+        $stmt->bind_param('sssi', $judul, $isi, $gambar, $id);
       } else {
-        echo "
-          <script>
-            alert('" . $upload_check['message'] . "');
-            document.location = 'admin.php?page=articles';
-          </script>
-        ";
-        die;
+        $tanggal = date('Y-m-d H:i:s');
+        $username = $_SESSION['username'];
+
+        $stmt = $conn->prepare('INSERT INTO articles (judul, isi, gambar, tanggal, username) VALUES (?, ?, ?, ?, ?)');
+        $stmt->bind_param('sssss', $judul, $isi, $gambar, $tanggal, $username);
       }
+
+      $stmt->execute();
+    } catch (mysqli_sql_exception $error) {
+      error_log($error->getMessage());
+      if ($has_new_image) delete_image($gambar);
+      alert_and_redirect('Artikel gagal disimpan.', $articles_url);
     }
 
-    if (isset($_POST['id'])) {
-      $id = $_POST['id'];
-
-      if ($nama_gambar === '') $gambar = $_POST['gambar_lama'];
-      else unlink('../assets/images/thumbnails/' . $_POST['gambar_lama']);
-
-      $stmt = $conn->prepare('UPDATE articles SET judul = ?, isi = ?, gambar = ?, tanggal = ?, username = ? WHERE id = ?');
-      $stmt->bind_param('sssssi', $judul, $isi, $gambar, $tanggal, $username, $id);
-      $store = $stmt->execute();
-    } else {
-      $stmt = $conn->prepare('INSERT INTO articles (judul, isi, gambar, tanggal, username) VALUES (?, ?, ?, ?, ?)');
-      $stmt->bind_param('sssss', $judul, $isi, $gambar, $tanggal, $username);
-      $store = $stmt->execute();
-    }
-
-    if ($store) {
-      echo "
-        <script>
-          alert('Saved successfully.');
-          document.location = 'admin.php?page=articles';
-        </script>
-      ";
-    } else {
-      echo "
-        <script>
-          alert('Failed to save!');
-          document.location = 'admin.php?page=articles';
-        </script>
-      ";
-    }
-
-    $stmt->close();
-    $conn->close();
+    if ($has_new_image) delete_image($old_image);
+    alert_and_redirect('Artikel berhasil disimpan.', $articles_url);
   }
 
   if (isset($_POST['destroy'])) {
-    $id = $_POST['id'];
-    $gambar = $_POST['gambar'];
+    $id = (int) ($_POST['id'] ?? 0);
+    $gambar = find_article_image($conn, $id);
 
-    if ($gambar !== '') unlink('../assets/images/thumbnails/' . $gambar);
-
-    $stmt = $conn->prepare('DELETE FROM articles WHERE id = ?');
-    $stmt->bind_param('i', $id);
-    $destroy = $stmt->execute();
-
-    if ($destroy) {
-      echo "
-        <script>
-          alert('Deleted successfully.');
-          document.location='admin.php?page=articles';
-        </script>
-      ";
-    } else {
-        echo "
-          <script>
-            alert('Failed to delete!');
-            document.location='admin.php?page=articles';
-          </script>
-        ";
+    try {
+      $stmt = $conn->prepare('DELETE FROM articles WHERE id = ?');
+      $stmt->bind_param('i', $id);
+      $stmt->execute();
+    } catch (mysqli_sql_exception $error) {
+      error_log($error->getMessage());
+      alert_and_redirect('Artikel gagal dihapus.', $articles_url);
     }
 
-    $stmt->close();
-    $conn->close();
+    delete_image($gambar);
+    alert_and_redirect('Artikel berhasil dihapus.', $articles_url);
   }

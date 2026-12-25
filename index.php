@@ -1,5 +1,7 @@
 <?php
   include 'config/connection.php';
+  include 'helpers/functions.php';
+  include 'handlers/image-upload.php';
 ?>
 
 <!DOCTYPE html>
@@ -85,17 +87,19 @@
           $query = 'SELECT * FROM articles ORDER BY tanggal DESC';
           $articles = $conn->query($query);
 
-          while($article = $articles->fetch_assoc()) :
+          while ($article = $articles->fetch_assoc()) :
         ?>
           <div class="col-12 col-sm-6 col-md-4">
             <div class="card">
-              <img src="assets/images/thumbnails/<?= $article['gambar']; ?>" class="card-img-top img-fluid" alt="<?= $article['judul']; ?>">
+              <?php if (image_exists($article['gambar'])) : ?>
+                <img src="assets/images/thumbnails/<?= e($article['gambar']); ?>" class="card-img-top img-fluid" alt="<?= e($article['judul']); ?>">
+              <?php endif; ?>
               <div class="card-body">
-                <h5 class="card-title"><?= $article['judul']; ?></h5>
-                <p class="card-text"><?= $article['isi']; ?></p>
+                <h5 class="card-title"><?= e($article['judul']); ?></h5>
+                <p class="card-text"><?= e($article['isi']); ?></p>
               </div>
               <div class="card-footer text-end">
-                <small class="text-body-secondary"><?= $article['tanggal']; ?></small>
+                <small class="text-body-secondary"><?= e($article['tanggal']); ?></small>
               </div>
             </div>
           </div>
