@@ -79,9 +79,9 @@
       <div class="row justify-content-center row-gap-4 column-gap-0">
         <?php
           $query = 'SELECT * FROM articles ORDER BY tanggal DESC';
-          $articles = $conn->query($query);
+          $articles = $conn->query($query)->fetch_all(MYSQLI_ASSOC);
 
-          while ($article = $articles->fetch_assoc()) :
+          foreach ($articles as $article) :
         ?>
           <div class="col-12 col-sm-6 col-md-4">
             <div class="card">
@@ -97,7 +97,7 @@
               </div>
             </div>
           </div>
-        <?php endwhile; ?>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
@@ -111,35 +111,32 @@
           <h2 class="text-center display-6 fw-bold">Gallery</h2>
         </div>
       </div>
+      <?php
+        $gallery_items = array_values(array_filter($articles, fn($article) => image_exists($article['gambar'])));
+      ?>
       <div class="row justify-content-center">
         <div class="col-12 col-md-8">
-          <div id="gallery-images" class="carousel slide shadow-lg">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="assets/images/thumbnails/1.jpg" class="d-block w-100" alt="Morning Routine & Coffee">
+          <?php if (empty($gallery_items)) : ?>
+            <p class="text-center mb-0">No image yet.</p>
+          <?php else : ?>
+            <div id="gallery-images" class="carousel slide shadow-lg">
+              <div class="carousel-inner">
+                <?php foreach ($gallery_items as $index => $item) : ?>
+                  <div class="carousel-item <?= $index === 0 ? 'active' : ''; ?>">
+                    <img src="assets/images/thumbnails/<?= e($item['gambar']); ?>" class="d-block w-100" alt="<?= e($item['judul']); ?>">
+                  </div>
+                <?php endforeach; ?>
               </div>
-              <div class="carousel-item">
-                <img src="assets/images/thumbnails/2.jpg" class="d-block w-100" alt="Weekend Adventure">
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/thumbnails/3.jpg" class="d-block w-100" alt="Reflection & Heart Notes">
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/thumbnails/4.jpg" class="d-block w-100" alt="Modern Technology">
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/thumbnails/5.jpg" class="d-block w-100" alt="Healthy Nutrition">
-              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#gallery-images" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#gallery-images" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#gallery-images" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#gallery-images" data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
-          </div>
+          <?php endif; ?>
         </div>
       </div>
     </div>
