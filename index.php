@@ -1,21 +1,17 @@
 <?php
   include 'config/connection.php';
+  include 'helpers/functions.php';
+  include 'handlers/image-upload.php';
+
+  $page_title = 'My Daily Journal';
+  $base_url = '';
+  $footer_class = 'p-4';
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Daily Journal</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
-  <link rel="shortcut icon" href="assets/favicon/favicon.ico">
-  <link rel="manifest" href="assets/favicon/site.webmanifest">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <?php include 'views/partials/head.php'; ?>
 </head>
 <body class="light-theme">
   <!-- ! S: navbar -->
@@ -83,23 +79,25 @@
       <div class="row justify-content-center row-gap-4 column-gap-0">
         <?php
           $query = 'SELECT * FROM articles ORDER BY tanggal DESC';
-          $articles = $conn->query($query);
+          $articles = $conn->query($query)->fetch_all(MYSQLI_ASSOC);
 
-          while($article = $articles->fetch_assoc()) :
+          foreach ($articles as $article) :
         ?>
           <div class="col-12 col-sm-6 col-md-4">
             <div class="card">
-              <img src="assets/images/thumbnails/<?= $article['gambar']; ?>" class="card-img-top img-fluid" alt="<?= $article['judul']; ?>">
+              <?php if (image_exists($article['gambar'])) : ?>
+                <img src="assets/images/thumbnails/<?= e($article['gambar']); ?>" class="card-img-top img-fluid" alt="<?= e($article['judul']); ?>">
+              <?php endif; ?>
               <div class="card-body">
-                <h5 class="card-title"><?= $article['judul']; ?></h5>
-                <p class="card-text"><?= $article['isi']; ?></p>
+                <h5 class="card-title"><?= e($article['judul']); ?></h5>
+                <p class="card-text"><?= e($article['isi']); ?></p>
               </div>
               <div class="card-footer text-end">
-                <small class="text-body-secondary"><?= $article['tanggal']; ?></small>
+                <small class="text-body-secondary"><?= e($article['tanggal']); ?></small>
               </div>
             </div>
           </div>
-        <?php endwhile; ?>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
@@ -113,35 +111,32 @@
           <h2 class="text-center display-6 fw-bold">Gallery</h2>
         </div>
       </div>
+      <?php
+        $gallery_items = array_values(array_filter($articles, fn($article) => image_exists($article['gambar'])));
+      ?>
       <div class="row justify-content-center">
         <div class="col-12 col-md-8">
-          <div id="gallery-images" class="carousel slide shadow-lg">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="assets/images/thumbnails/1.jpg" class="d-block w-100" alt="Morning Routine & Coffee">
+          <?php if (empty($gallery_items)) : ?>
+            <p class="text-center mb-0">No image yet.</p>
+          <?php else : ?>
+            <div id="gallery-images" class="carousel slide shadow-lg">
+              <div class="carousel-inner">
+                <?php foreach ($gallery_items as $index => $item) : ?>
+                  <div class="carousel-item <?= $index === 0 ? 'active' : ''; ?>">
+                    <img src="assets/images/thumbnails/<?= e($item['gambar']); ?>" class="d-block w-100" alt="<?= e($item['judul']); ?>">
+                  </div>
+                <?php endforeach; ?>
               </div>
-              <div class="carousel-item">
-                <img src="assets/images/thumbnails/2.jpg" class="d-block w-100" alt="Weekend Adventure">
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/thumbnails/3.jpg" class="d-block w-100" alt="Reflection & Heart Notes">
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/thumbnails/4.jpg" class="d-block w-100" alt="Modern Technology">
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/thumbnails/5.jpg" class="d-block w-100" alt="Healthy Nutrition">
-              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#gallery-images" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#gallery-images" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#gallery-images" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#gallery-images" data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
-          </div>
+          <?php endif; ?>
         </div>
       </div>
     </div>
@@ -263,21 +258,7 @@
   </section>
   <!-- ! E: schedule -->
 
-  <!-- ! S: footer -->
-  <footer class="p-4">
-    <ul class="d-flex list-unstyled justify-content-center column-gap-3 m-2">
-      <li>
-        <a href="https://github.com/vanndebush" target="_blank" class="text-black h1 d-block d-md-none" title="Go to my GitHub"><i class="bi bi-github"></i></a>
-        <a href="https://github.com/vanndebush" target="_blank" class="text-black h2 d-none d-md-block" title="Go to my GitHub"><i class="bi bi-github"></i></a>
-      </li>
-      <li>
-        <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h1 d-block d-md-none" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
-        <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h2 d-none d-md-block" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
-      </li>
-    </ul>
-    <p class="mb-0 text-center small">&copy; 2026 Bevann Stivens. All Rights Reserved.</p>
-  </footer>
-  <!-- ! E: footer -->
+  <?php include 'views/partials/footer.php'; ?>
 
   <!-- ! S: back to top -->
   <button type="button" id="back-to-top" title="Back to Top" class="btn btn-danger rounded-circle position-fixed bottom-0 end-0 me-4 mb-4 d-none"><i class="bi bi-arrow-up fs-3"></i></button>

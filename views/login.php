@@ -13,46 +13,37 @@
   unset($_SESSION['login_status']);
 
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username_input = trim($_POST['username'] ?? '');
-    $password_input = trim($_POST['password'] ?? '');
-    $username = $username_input;
-    $password = md5($password_input);
-    $statement = $conn->prepare('SELECT * FROM users WHERE username = ? AND password = ?');
+    $username = trim($_POST['username'] ?? '');
+    $password = trim($_POST['password'] ?? '');
 
-    $statement->bind_param('ss', $username, $password);
-    $statement->execute();
-    $hasil = $statement->get_result();
-    $row = $hasil->fetch_array(MYSQLI_ASSOC);
+    $stmt = $conn->prepare('SELECT * FROM users WHERE username = ?');
+    $stmt->bind_param('s', $username);
+    $stmt->execute();
+    $user = $stmt->get_result()->fetch_assoc();
 
-    if (!empty($row)) {
-      $_SESSION['username'] = $username;
+    if ($user && password_verify($password, $user['password'])) {
+      session_regenerate_id(true);
+      $_SESSION['username'] = $user['username'];
       header('location: admin.php');
       exit;
-    } else {
-      $_SESSION['login_status'] = 'invalid';
-      header('location: login.php');
-      exit;
     }
+
+    $_SESSION['login_status'] = 'invalid';
+    header('location: login.php');
+    exit;
   }
+
+  $page_title = 'My Daily Journal | Login';
+  $base_url = '../';
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Daily Journal | Login</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
-  <link rel="shortcut icon" href="../assets/favicon/favicon.ico">
-  <link rel="manifest" href="../assets/favicon/site.webmanifest">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <?php include 'partials/head.php'; ?>
 </head>
 <body class="bg-body-tertiary">
-  <section id="login" class="login h-100">
+  <section id="login" class="login vh-100">
     <!-- ! S: card container -->
     <div class="container h-100">
       <div class="row h-100 justify-content-center align-items-center">
@@ -67,11 +58,11 @@
               <form action="" method="post" autocomplete="off">
                 <div class="input-group mb-3">
                   <label for="username" class="input-group-text">@</label>
-                  <input type="text" name="username" id="username" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="username" autofocus>
+                  <input type="text" name="username" id="username" class="form-control" placeholder="Username" aria-label="Username" autofocus>
                 </div>
                 <div class="input-group mb-4">
                   <label for="password" class="input-group-text"><i class="bi bi-key-fill"></i></label>
-                  <input type="password" name="password" id="password" class="form-control" placeholder="Password" aria-label="Password" aria-describedby="password">
+                  <input type="password" name="password" id="password" class="form-control" placeholder="Password" aria-label="Password">
                 </div>
                 <button type="submit" class="btn btn-dark w-100 fw-bold">Login</button>
               </form>
@@ -85,9 +76,9 @@
 
   <?php if ($login_status === 'invalid') : ?>
     <div class="alert alert-danger text-center position-fixed top-0 end-0 mt-3 me-3" role="alert">
-      <p class="mb-0">Invalid username or password</p>
+      <p class="mb-0">Username atau password salah</p>
     </div>
-  <?php endif ?>
+  <?php endif; ?>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   <script src="../assets/js/login.js"></script>

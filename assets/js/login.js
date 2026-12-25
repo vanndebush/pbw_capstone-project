@@ -1,9 +1,9 @@
 window.addEventListener('DOMContentLoaded', () => {
-  const alert = document.querySelector('.alert');
+  const alertEl = document.querySelector('.alert');
 
-  if (alert) {
+  if (alertEl) {
     setTimeout(() => {
-      alert.remove();
+      alertEl.remove();
     }, 3000);
   }
 });
@@ -16,13 +16,11 @@ document.querySelector('form').addEventListener('submit', e => {
 
   if (username === '') {
     e.preventDefault();
-    alert('Username field is required');
+    alert('Username wajib diisi');
     usernameInput.focus();
-    return;
   } else if (password === '') {
     e.preventDefault();
-    alert('Password field is required');
+    alert('Password wajib diisi');
     passwordInput.focus();
-    return;
   }
 });

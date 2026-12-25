@@ -1,0 +1,7 @@
+assets/images/thumbnails/20*
+config/connection.php
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

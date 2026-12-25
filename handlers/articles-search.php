@@ -1,84 +1,79 @@
 <?php
+  session_start();
+
+  if (!isset($_SESSION['username'])) {
+    http_response_code(401);
+    exit;
+  }
+
   include '../config/connection.php';
+  include '../helpers/functions.php';
+  include 'image-upload.php';
 
-  $keyword = $_POST['keyword'];
-  $query = 'SELECT * FROM articles WHERE judul LIKE ? || isi LIKE ? || tanggal LIKE ? || username LIKE ? ORDER BY tanggal DESC';
-
-  $statement = $conn->prepare($query);
+  $keyword = trim($_POST['keyword'] ?? '');
   $search = "%$keyword%";
 
-  $statement->bind_param('ssss', $search, $search, $search, $search);
-  $statement->execute();
-
-  $articles = $statement->get_result();
+  $stmt = $conn->prepare('SELECT * FROM articles WHERE judul LIKE ? OR isi LIKE ? OR tanggal LIKE ? OR username LIKE ? ORDER BY tanggal DESC');
+  $stmt->bind_param('ssss', $search, $search, $search, $search);
+  $stmt->execute();
+  $articles = $stmt->get_result();
 
   $no = 1;
   while ($article = $articles->fetch_assoc()) :
-    $judul = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($article['judul']));
-    $tanggal = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($article['tanggal']));
-    $username = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($article['username']));
-    $isi = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($article['isi']));
+    $id = (int) $article['id'];
+    $has_image = image_exists($article['gambar']);
 ?>
   <tr>
     <td><?= $no++; ?></td>
     <td>
-      <strong><?= $judul; ?></strong>
+      <strong><?= highlight($article['judul'], $keyword); ?></strong>
       <br>
-      <small>Pada: <?= $tanggal; ?></small>
+      <small>Pada: <?= highlight($article['tanggal'], $keyword); ?></small>
       <br>
-      <small>Oleh: <?= $username; ?></small>
+      <small>Oleh: <?= highlight($article['username'], $keyword); ?></small>
     </td>
-    <td><?= $isi; ?></td>
+    <td><?= highlight($article['isi'], $keyword); ?></td>
     <td>
-      <?php
-        if ($article['gambar'] !== '') {
-          if (file_exists('../assets/images/thumbnails/' . $article['gambar'] . '')) {
-            echo '<img src="../assets/images/thumbnails/' . $article['gambar'] . '" class="img-fluid" alt="' . $article['judul'] . '">';
-          }
-        }
-      ?>
+      <?php if ($has_image) : ?>
+        <img src="../assets/images/thumbnails/<?= e($article['gambar']); ?>" class="img-fluid" alt="<?= e($article['judul']); ?>">
+      <?php endif; ?>
     </td>
     <td class="text-center align-middle">
-      <a href="#" title="update" class="badge rounded-pill text-bg-warning" data-bs-toggle="modal" data-bs-target="#update-modal-<?= $article['id']; ?>"><i class="bi bi-pencil"></i></a>
-      <a href="#" title="delete" class="badge rounded-pill text-bg-danger" data-bs-toggle="modal" data-bs-target="#delete-modal-<?= $article['id']; ?>"><i class="bi bi-x-circle"></i></a>
+      <a href="#" title="Ubah" class="badge rounded-pill text-bg-warning" data-bs-toggle="modal" data-bs-target="#update-modal-<?= $id; ?>"><i class="bi bi-pencil"></i></a>
+      <a href="#" title="Hapus" class="badge rounded-pill text-bg-danger" data-bs-toggle="modal" data-bs-target="#delete-modal-<?= $id; ?>"><i class="bi bi-x-circle"></i></a>
       <!-- ! S: update modal -->
-      <div class="modal fade text-start" id="update-modal-<?= $article['id']; ?>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="update-modal-label" aria-hidden="true">
+      <div class="modal fade text-start" id="update-modal-<?= $id; ?>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="update-modal-label-<?= $id; ?>" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h1 class="modal-title fs-5" id="update-modal-label">Update Artikel</h1>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              <h1 class="modal-title fs-5" id="update-modal-label-<?= $id; ?>">Ubah Artikel</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <form method="post" action="" enctype="multipart/form-data" autocomplete="off">
               <div class="modal-body">
+                <input type="hidden" name="id" value="<?= $id; ?>">
                 <div class="mb-3">
-                  <label for="judul" class="form-label">Judul</label>
-                  <input type="hidden" name="id" value="<?= $article['id']; ?>">
-                  <input type="text" class="form-control" name="judul" placeholder="Tuliskan Judul Artikel" value="<?= $article['judul']; ?>" required>
+                  <label for="judul-<?= $id; ?>" class="form-label">Judul:</label>
+                  <input type="text" id="judul-<?= $id; ?>" class="form-control" name="judul" placeholder="Tuliskan judul artikel" value="<?= e($article['judul']); ?>" required>
                 </div>
                 <div class="mb-3">
-                  <label for="isi">Isi</label>
-                  <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi" required><?= $article['isi']; ?></textarea>
+                  <label for="isi-<?= $id; ?>" class="form-label">Isi:</label>
+                  <textarea id="isi-<?= $id; ?>" class="form-control" name="isi" placeholder="Tuliskan isi artikel" required><?= e($article['isi']); ?></textarea>
                 </div>
                 <div class="mb-3">
-                  <label for="gambar" class="form-label">Ganti Gambar</label>
-                  <input type="file" class="form-control" name="gambar">
+                  <label for="gambar-<?= $id; ?>" class="form-label">Ganti gambar:</label>
+                  <input type="file" id="gambar-<?= $id; ?>" class="form-control" name="gambar" accept="image/jpeg,image/png,image/gif">
                 </div>
-                <div class="mb-3">
-                  <label for="formGroupExampleInput3" class="form-label">Gambar Lama</label>
-                  <?php
-                    if ($article['gambar'] !== '') {
-                      if (file_exists('../assets/images/thumbnails/' . $article['gambar'] . '')) { 
-                        echo '<br><img src="../assets/images/thumbnails/' . $article['gambar'] . '" class="img-fluid" alt="Gambar Artikel">';
-                      }
-                    }
-                  ?>
-                  <input type="hidden" name="gambar_lama" value="<?= $article['gambar'] ?>">
-                </div>
+                <?php if ($has_image) : ?>
+                  <div class="mb-3">
+                    <p class="mb-2">Gambar lama:</p>
+                    <img src="../assets/images/thumbnails/<?= e($article['gambar']); ?>" class="img-fluid" alt="Gambar lama">
+                  </div>
+                <?php endif; ?>
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" name="store" class="btn btn-primary">Ubah</button>
+                <button type="submit" name="store" class="btn btn-primary">Simpan</button>
               </div>
             </form>
           </div>
@@ -86,24 +81,21 @@
       </div>
       <!-- ! E: update modal -->
       <!-- ! S: delete modal -->
-      <div class="modal fade text-start" id="delete-modal-<?= $article['id']; ?>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="delete-modal-label" aria-hidden="true">
+      <div class="modal fade text-start" id="delete-modal-<?= $id; ?>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="delete-modal-label-<?= $id; ?>" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title fs-5" id="delete-modal-label">Konfirmasi Penghapusan Artikel</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              <h1 class="modal-title fs-5" id="delete-modal-label-<?= $id; ?>">Hapus Artikel</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
-            <form method="post" action="" enctype="multipart/form-data" autocomplete="off">
+            <form method="post" action="">
               <div class="modal-body">
-                <div class="mb-3">
-                  <label for="formGroupExampleInput" class="form-label">Hapus artikel "<strong><?= $article['judul']; ?></strong>"?</label>
-                  <input type="hidden" name="id" value="<?= $article['id']; ?>">
-                  <input type="hidden" name="gambar" value="<?= $article['gambar']; ?>">
-                </div>
+                <input type="hidden" name="id" value="<?= $id; ?>">
+                <p class="mb-0">Hapus artikel "<strong><?= e($article['judul']); ?></strong>"?</p>
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" name="destroy" class="btn btn-primary">Hapus</button>
+                <button type="submit" name="destroy" class="btn btn-danger">Hapus</button>
               </div>
             </form>
           </div>
