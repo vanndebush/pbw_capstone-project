@@ -2,22 +2,16 @@
   include 'config/connection.php';
   include 'helpers/functions.php';
   include 'handlers/image-upload.php';
+
+  $page_title = 'My Daily Journal';
+  $base_url = '';
+  $footer_class = 'p-4';
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Daily Journal</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
-  <link rel="shortcut icon" href="assets/favicon/favicon.ico">
-  <link rel="manifest" href="assets/favicon/site.webmanifest">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <?php include 'views/partials/head.php'; ?>
 </head>
 <body class="light-theme">
   <!-- ! S: navbar -->
@@ -267,21 +261,7 @@
   </section>
   <!-- ! E: schedule -->
 
-  <!-- ! S: footer -->
-  <footer class="p-4">
-    <ul class="d-flex list-unstyled justify-content-center column-gap-3 m-2">
-      <li>
-        <a href="https://github.com/vanndebush" target="_blank" class="text-black h1 d-block d-md-none" title="Go to my GitHub"><i class="bi bi-github"></i></a>
-        <a href="https://github.com/vanndebush" target="_blank" class="text-black h2 d-none d-md-block" title="Go to my GitHub"><i class="bi bi-github"></i></a>
-      </li>
-      <li>
-        <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h1 d-block d-md-none" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
-        <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h2 d-none d-md-block" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
-      </li>
-    </ul>
-    <p class="mb-0 text-center small">&copy; 2026 Bevann Stivens. All Rights Reserved.</p>
-  </footer>
-  <!-- ! E: footer -->
+  <?php include 'views/partials/footer.php'; ?>
 
   <!-- ! S: back to top -->
   <button type="button" id="back-to-top" title="Back to Top" class="btn btn-danger rounded-circle position-fixed bottom-0 end-0 me-4 mb-4 d-none"><i class="bi bi-arrow-up fs-3"></i></button>

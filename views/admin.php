@@ -13,22 +13,16 @@
   $page = $_GET['page'] ?? 'dashboard';
 
   if (!in_array($page, $pages, true)) $page = 'dashboard';
+
+  $page_title = 'My Daily Journal | Admin';
+  $base_url = '../';
+  $footer_class = 'bg-secondary-subtle p-4';
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Daily Journal | Admin</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
-  <link rel="shortcut icon" href="../assets/favicon/favicon.ico">
-  <link rel="manifest" href="../assets/favicon/site.webmanifest">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <?php include 'partials/head.php'; ?>
   <script src="../assets/js/jquery.js"></script>
 </head>
 <body class="light-theme min-vh-100 d-flex flex-column">
@@ -50,7 +44,7 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle text-dark fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><?= e(strtoupper($_SESSION['username'])); ?></a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="../handlers/logout.php">Logout</a></li> 
+              <li><a class="dropdown-item" href="../handlers/logout.php">Logout</a></li>
             </ul>
           </li>
         </ul>
@@ -69,21 +63,7 @@
   </section>
   <!-- ! E: content -->
 
-  <!-- ! S: footer -->
-  <footer class="bg-secondary-subtle p-4">
-    <ul class="d-flex list-unstyled justify-content-center column-gap-3 m-2">
-      <li>
-        <a href="https://github.com/vanndebush" target="_blank" class="text-black h1 d-block d-md-none" title="Go to my GitHub"><i class="bi bi-github"></i></a>
-        <a href="https://github.com/vanndebush" target="_blank" class="text-black h2 d-none d-md-block" title="Go to my GitHub"><i class="bi bi-github"></i></a>
-      </li>
-      <li>
-        <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h1 d-block d-md-none" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
-        <a href="https://instagram.com/vanndebush" target="_blank" class="text-black h2 d-none d-md-block" title="Go to my Instagram"><i class="bi bi-instagram"></i></a>
-      </li>
-    </ul>
-    <p class="mb-0 text-center small">&copy; 2026 Bevann Stivens. All Rights Reserved.</p>
-  </footer>
-  <!-- ! E: footer -->
+  <?php include 'partials/footer.php'; ?>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
