@@ -35,6 +35,7 @@ const setTheme = isDark => {
   const hero = document.getElementById('hero');
   const articles = document.getElementById('articles');
   const gallery = document.getElementById('gallery');
+  const mood = document.getElementById('mood');
   const schedule = document.getElementById('schedule');
   const footer = document.querySelector('footer');
 
@@ -71,6 +72,9 @@ const setTheme = isDark => {
   gallery.classList.toggle('bg-dark-subtle', isDark);
   gallery.classList.toggle('text-black', isDark);
   gallery.classList.toggle('bg-body-tertiary', !isDark);
+
+  mood.classList.toggle('bg-dark', isDark);
+  mood.classList.toggle('text-light', isDark);
 
   schedule.classList.toggle('bg-dark', isDark);
   schedule.classList.toggle('text-light', isDark);
