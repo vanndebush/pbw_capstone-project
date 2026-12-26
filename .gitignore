@@ -1,5 +1,7 @@
 assets/images/thumbnails/20*
+assets/images/galleries/20*
 config/connection.php
+config/ai.php
 
 .DS_Store
 Thumbs.db
