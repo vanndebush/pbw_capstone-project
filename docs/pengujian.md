@@ -1,7 +1,7 @@
 # Pengujian Pekan 1
-Penguji : Stella
-Tanggal : 26-Desember-2026
-Browser :
+- Penguji : Stella
+- Tanggal : 26-Desember-2026
+- Browser : Chrome
 
 Isi kolom Hasil dengan Lulus atau Gagal. Jika gagal, tulis nomor issue GitHub di kolom Catatan.
 
