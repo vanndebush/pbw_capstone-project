@@ -21,8 +21,8 @@ Isi kolom Hasil dengan Lulus atau Gagal. Jika gagal, tulis nomor issue GitHub di
 | 12 | Gambar terlalu besar | Upload gambar di atas 500 KB | Ditolak dengan pesan | Lulus | Berhasil menolak dengan pesan |
 | 13 | Cari artikel | Ketik minimal 3 huruf dari sebuah judul | Hanya artikel yang cocok tampil | Lulus | Berhasil menampilkan artikel yang cocok |
 | 14 | Hapus artikel | Hapus artikel buatan sendiri | Artikel hilang | Lulus | Berhasil Menghapus Artikel |
-| 15 | Tambah foto galeri | Tambah foto di menu Galleries | Foto muncul di galeri halaman utama | | |
-| 16 | Ubah foto galeri | Ubah judul foto buatan sendiri | Judul berubah | | |
-| 17 | Hapus foto galeri | Hapus foto buatan sendiri | Foto hilang dari galeri | | |
-| 18 | Kalender mood | Klik tanggal yang punya titik warna | Judul dan mood tampil di bawah kalender | | |
-| 19 | Tampilan HP | Tekan F12, lalu pilih tampilan ponsel | Halaman rapi, tidak terpotong | | |
+| 15 | Tambah foto galeri | Tambah foto di menu Galleries | Foto muncul di galeri halaman utama | Lulus | Berhasil memunculkan gambar yang telah di tambahkan |
+| 16 | Ubah judul foto galeri | Ubah judul foto buatan sendiri | Judul berubah | Lulus | Berhasil menampilkan judul yang di ubah |
+| 17 | Hapus foto galeri | Hapus foto buatan sendiri | Foto hilang dari galeri | Lulus | Berhasil menghapus foto |
+| 18 | Kalender mood | Klik tanggal yang punya titik warna | Judul dan mood tampil di bawah kalender | Lulus | Berhasil menampilkan judul dan mood |
+| 19 | Tampilan HP | Tekan F12, lalu pilih tampilan ponsel | Halaman rapi, tidak terpotong | Lulus | Berhasil menampilkan tampilan yang rapih |
