@@ -76,8 +76,9 @@ const setTheme = isDark => {
   mood.classList.toggle('bg-dark', isDark);
   mood.classList.toggle('text-light', isDark);
 
-  schedule.classList.toggle('bg-dark', isDark);
-  schedule.classList.toggle('text-light', isDark);
+  schedule.classList.toggle('bg-dark-subtle', isDark);
+  schedule.classList.toggle('text-black', isDark);
+  schedule.classList.toggle('bg-body-tertiary', !isDark);
   schedule.querySelectorAll('.card').forEach(card => {
     card.classList.toggle('bg-secondary', isDark);
     card.classList.toggle('text-light', isDark);

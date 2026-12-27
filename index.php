@@ -150,7 +150,7 @@
   <?php include 'views/partials/mood-calendar.php'; ?>
 
   <!-- ! S: schedule -->
-  <section id="schedule" class="schedule p-4">
+  <section id="schedule" class="schedule bg-body-tertiary p-4">
     <div class="container">
       <div class="row mb-3">
         <div class="col">
