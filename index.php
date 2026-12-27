@@ -112,7 +112,8 @@
         </div>
       </div>
       <?php
-        $gallery_items = array_values(array_filter($articles, fn($article) => image_exists($article['gambar'])));
+        $galleries = $conn->query('SELECT * FROM galleries ORDER BY tanggal DESC')->fetch_all(MYSQLI_ASSOC);
+        $gallery_items = array_values(array_filter($galleries, fn($gallery) => image_exists($gallery['gambar'], GALLERY_DIR)));
       ?>
       <div class="row justify-content-center">
         <div class="col-12 col-md-8">
@@ -123,7 +124,7 @@
               <div class="carousel-inner">
                 <?php foreach ($gallery_items as $index => $item) : ?>
                   <div class="carousel-item <?= $index === 0 ? 'active' : ''; ?>">
-                    <img src="assets/images/thumbnails/<?= e($item['gambar']); ?>" class="d-block w-100" alt="<?= e($item['judul']); ?>">
+                    <img src="assets/images/galleries/<?= e($item['gambar']); ?>" class="d-block w-100" alt="<?= e($item['judul']); ?>">
                   </div>
                 <?php endforeach; ?>
               </div>

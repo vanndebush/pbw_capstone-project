@@ -9,7 +9,7 @@
   include '../config/connection.php';
   include '../helpers/functions.php';
 
-  $pages = ['dashboard', 'articles'];
+  $pages = ['dashboard', 'articles', 'galleries'];
   $page = $_GET['page'] ?? 'dashboard';
 
   if (!in_array($page, $pages, true)) $page = 'dashboard';
@@ -40,6 +40,9 @@
           </li>
           <li class="nav-item">
             <a class="nav-link <?= $page === 'articles' ? 'fw-bold' : 'fw-normal'; ?>" href="admin.php?page=articles">Articles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <?= $page === 'galleries' ? 'fw-bold' : 'fw-normal'; ?>" href="admin.php?page=galleries">Galleries</a>
           </li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle text-dark fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><?= e(strtoupper($_SESSION['username'])); ?></a>

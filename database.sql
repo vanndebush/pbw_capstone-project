@@ -89,3 +89,52 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2026-12-25 15:06:02
+-- Tambahan proyek akhir: galeri, tag, mood, dan catatan kegagalan AI
+ALTER TABLE `articles`
+  ADD `mood` enum('positif','netral','negatif') DEFAULT NULL,
+  ADD `suasana` varchar(50) DEFAULT NULL,
+  ADD `dianalisis_pada` datetime DEFAULT NULL;
+
+DROP TABLE IF EXISTS `article_tags`;
+DROP TABLE IF EXISTS `tags`;
+DROP TABLE IF EXISTS `galleries`;
+DROP TABLE IF EXISTS `ai_logs`;
+
+CREATE TABLE `galleries` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `judul` varchar(100) NOT NULL,
+  `gambar` text NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `username` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tags` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nama` varchar(50) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `nama` (`nama`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `article_tags` (
+  `article_id` int(11) NOT NULL,
+  `tag_id` int(11) NOT NULL,
+  PRIMARY KEY (`article_id`, `tag_id`),
+  FOREIGN KEY (`article_id`) REFERENCES `articles` (`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`tag_id`) REFERENCES `tags` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `ai_logs` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `article_id` int(11) DEFAULT NULL,
+  `pesan` text NOT NULL,
+  `tanggal` datetime NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `galleries` (`judul`, `gambar`, `tanggal`, `username`) VALUES
+('Morning Routine & Coffee', '1.jpg', '2026-12-09 15:07:32', 'admin'),
+('Weekend Adventure', '2.jpg', '2026-12-09 15:07:59', 'admin'),
+('Reflection & Heart Notes', '3.jpg', '2026-12-09 15:08:28', 'admin'),
+('Modern Technology', '4.jpg', '2026-12-09 15:08:57', 'admin'),
+('Healthy Nutrition', '5.jpg', '2026-12-10 08:10:58', 'admin');
