@@ -8,6 +8,7 @@
 
   include '../config/connection.php';
   include '../helpers/functions.php';
+  include '../helpers/article-analysis.php';
   include 'image-upload.php';
 
   $keyword = trim($_POST['keyword'] ?? '');
@@ -22,6 +23,7 @@
   while ($article = $articles->fetch_assoc()) :
     $id = (int) $article['id'];
     $has_image = image_exists($article['gambar']);
+    $tags = get_tags($conn, $id);
 ?>
   <tr>
     <td><?= $no++; ?></td>
@@ -38,6 +40,7 @@
         <img src="../assets/images/thumbnails/<?= e($article['gambar']); ?>" class="img-fluid" alt="<?= e($article['judul']); ?>">
       <?php endif; ?>
     </td>
+    <td><?php include '../views/partials/article-analysis.php'; ?></td>
     <td class="text-center align-middle">
       <a href="#" title="Ubah" class="badge rounded-pill text-bg-warning" data-bs-toggle="modal" data-bs-target="#update-modal-<?= $id; ?>"><i class="bi bi-pencil"></i></a>
       <a href="#" title="Hapus" class="badge rounded-pill text-bg-danger" data-bs-toggle="modal" data-bs-target="#delete-modal-<?= $id; ?>"><i class="bi bi-x-circle"></i></a>

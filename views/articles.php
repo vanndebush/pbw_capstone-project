@@ -20,6 +20,7 @@
           <th>Judul</th>
           <th>Isi</th>
           <th class="w-25">Gambar</th>
+          <th>Tag dan Mood</th>
           <th>Aksi</th>
         </tr>
       </thead>
@@ -81,6 +82,7 @@
     });
   });
 </script>
+<script src="../assets/js/article-analysis.js"></script>
 
 <?php
   include '../handlers/image-upload.php';
