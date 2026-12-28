@@ -8,6 +8,7 @@ Aplikasi jurnal harian berbasis web dengan fitur AI yang memberi tag topik dan m
 - Tag otomatis dan penilaian mood dengan AI (dalam pengerjaan)
 - Filter artikel berdasarkan tag (dalam pengerjaan)
 - Kalender mood bulanan (dalam pengerjaan)
+
 Semua fitur utama tetap berjalan tanpa AI.
 
 ## Teknologi
@@ -29,6 +30,7 @@ Langkah lengkap ada di [INSTALL.md](INSTALL.md). Ringkasnya:
 | `helpers` | Fungsi yang dipakai berulang |
 | `views` | Halaman login dan admin |
 | `docs` | Dokumen pengujian |
+| `tests` | Skrip kecil untuk mencoba koneksi ke AI |
 
 ## Tim
 | Nama | Peran |
