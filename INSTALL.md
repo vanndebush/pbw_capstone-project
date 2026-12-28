@@ -18,7 +18,7 @@ cd pbw_capstone-project
 2. Buka http://localhost/phpmyadmin.
 3. Buat database pbw_daily-journal dengan collation utf8mb4_general_ci.
 4. Klik database tersebut, buka tab Import, pilih database.sql, lalu jalankan.
-## 3. Aturan Koneksi Database
+## 3. Atur Koneksi Database
 ```bash
 cp config/connection.example.php config/connection.php
 ```
