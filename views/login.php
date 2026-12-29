@@ -47,7 +47,7 @@
     <!-- ! S: card container -->
     <div class="container h-100">
       <div class="row h-100 justify-content-center align-items-center">
-        <div class="col-8">
+        <div class="col-11 col-md-8">
           <div class="card bg-secondary-subtle">
             <div class="card-body">
               <div class="text-center mb-5">
