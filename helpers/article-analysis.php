@@ -70,3 +70,9 @@
       error_log($error->getMessage());
     }
   }
+  
+  function get_mood_items($conn) {
+    $result = $conn->query('SELECT DATE(tanggal) AS tanggal, judul, mood, suasana FROM articles WHERE mood IS NOT NULL ORDER BY articles.tanggal');
+
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
