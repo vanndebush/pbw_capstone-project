@@ -1,13 +1,19 @@
 # My Daily Journal
 Aplikasi jurnal harian berbasis web dengan fitur AI yang memberi tag topik dan membaca mood tulisan. Proyek ini dibuat untuk Proyek Akhir Pemrograman Berbasis Web 2026.
 
+## Demo
+
+https://ujang-kedu.infinityfree.me
+
+Cara memakai aplikasi ada di [User Guide](docs/user-guide.md).
+
 ## Fitur
 - Login admin
 - Tambah, ubah, hapus, dan cari artikel
 - Galeri foto
-- Tag otomatis dan penilaian mood dengan AI (dalam pengerjaan)
-- Filter artikel berdasarkan tag (dalam pengerjaan)
-- Kalender mood bulanan (dalam pengerjaan)
+- Tag otomatis dan penilaian mood dengan AI 
+- Filter artikel berdasarkan tag 
+- Kalender mood bulanan 
 
 Semua fitur utama tetap berjalan tanpa AI.
 

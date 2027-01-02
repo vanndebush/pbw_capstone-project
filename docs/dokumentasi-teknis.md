@@ -81,3 +81,12 @@ Setiap kegagalan dicatat di tabel ai_logs. Artikel, galeri, dan pencarian tetap 
 - API key dan data login database tidak disimpan di repo.
 - Halaman admin dan file di handlers yang mengolah data hanya bisa dipakai setelah login.
 - Jenis file gambar diperiksa dari isinya, bukan dari namanya.
+
+## 8. Tampilan Publik
+
+- **Filter tag:** daftar tag setiap artikel ditulis PHP di halaman, lalu `assets/js/tag-filter.js` menampilkan atau menyembunyikan artikel tanpa memuat ulang halaman.
+- **Kalender mood:** `assets/js/mood-calendar.js` mengambil data JSON dari `handlers/mood-data.php`, lalu menggambar titik warna di tanggal artikel.
+
+## 9. Hosting
+
+Aplikasi berjalan di InfinityFree dengan PHP 8.4 dan MySQL. File `config/connection.php` dan `config/ai.php` dibuat langsung di server dan tidak ada di repo.
