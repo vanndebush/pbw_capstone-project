@@ -1,6 +1,7 @@
 <?php
   include 'config/connection.php';
   include 'helpers/functions.php';
+  include 'helpers/article-analysis.php';
   include 'handlers/image-upload.php';
 
   $page_title = 'My Daily Journal';
@@ -83,9 +84,26 @@
         <?php
           $query = 'SELECT * FROM articles ORDER BY tanggal DESC';
           $articles = $conn->query($query)->fetch_all(MYSQLI_ASSOC);
+          $tags_by_article = get_tags_by_article($conn);
+          $all_tags = array_unique(array_merge(...array_values($tags_by_article)));
+          sort($all_tags);
+            ?>
+            <?php if (!empty($all_tags)) : ?>
+              <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <button type="button" class="tag-filter btn btn-sm btn-primary" data-tag="" aria-pressed="true">All</button>
+                <?php foreach ($all_tags as $tag) : ?>
+                  <button type="button" class="tag-filter btn btn-sm btn-secondary" data-tag="<?= e($tag); ?>" aria-pressed="false"><?= e($tag); ?></button>
+                <?php endforeach; ?>
+              </div>
+            <?php endif; ?>
+            <div class="row justify-content-center row-gap-4 column-gap-0">
+              <?php
 
           foreach ($articles as $article) :
+            $tags = $tags_by_article[$article['id']] ?? [];
         ?>
+          <div class="article-item col-12 col-sm-6 col-md-4" data-tags="<?= e(json_encode($tags)); ?>"></div>
+
           <div class="col-12 col-sm-6 col-md-4">
             <div class="card">
               <?php if (image_exists($article['gambar'])) : ?>
@@ -94,6 +112,12 @@
               <div class="card-body">
                 <h5 class="card-title"><?= e($article['judul']); ?></h5>
                 <p class="card-text"><?= e($article['isi']); ?></p>
+                <?php if ($article['mood']) : ?>
+                  <p class="mb-2"><span class="mood-dot mood-<?= e($article['mood']); ?>"></span> <?= e($article['mood']); ?> (<?= e($article['suasana']); ?>)</p>
+                <?php endif; ?>
+                <?php foreach ($tags as $tag) : ?>
+                  <span class="badge text-bg-dark"><?= e($tag); ?></span>
+                <?php endforeach; ?>
               </div>
               <div class="card-footer text-end">
                 <small class="text-body-secondary"><?= e($article['tanggal']); ?></small>
@@ -273,5 +297,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   <script src="assets/js/script.js"></script>
   <script src="assets/js/mood-calendar.js"></script>
+  <script src="assets/js/tag-filter.js"></script>
 </body>
 </html>
