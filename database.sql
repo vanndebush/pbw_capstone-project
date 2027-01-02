@@ -139,9 +139,3 @@ INSERT INTO `galleries` (`judul`, `gambar`, `tanggal`, `username`) VALUES
 ('Modern Technology', '4.jpg', '2026-12-09 15:08:57', 'admin'),
 ('Healthy Nutrition', '5.jpg', '2026-12-10 08:10:58', 'admin');
 
--- Artikel contoh tambahan untuk mencoba tag dan mood
-INSERT INTO `articles` (`judul`, `isi`, `gambar`, `tanggal`, `username`) VALUES
-('Presentasi Pertama', 'Hari ini aku presentasi proyek kuliah bersama tim. Awalnya gugup, tetapi semuanya lancar dan dosen memberi pujian.', '', '2026-12-14 16:20:00', 'admin'),
-('Tugas Menumpuk', 'Tiga tugas kuliah harus dikumpulkan besok dan laptopku tiba-tiba rusak. Aku lelah, kurang tidur, dan kecewa dengan diriku sendiri.', '', '2026-12-16 23:10:00', 'admin'),
-('Belanja Mingguan', 'Sore tadi aku pergi ke pasar membeli sayur, telur, dan beras untuk satu minggu. Setelah itu aku pulang dan membereskan dapur.', '', '2026-12-19 17:05:00', 'admin'),
-('Lari Pagi Bersama Ayah', 'Aku dan ayah lari pagi keliling kompleks. Badan terasa segar, dan kami tertawa sepanjang jalan sambil mencari bubur ayam.', '', '2026-12-20 07:45:00', 'admin');
