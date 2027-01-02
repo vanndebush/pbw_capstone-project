@@ -1,9 +1,4 @@
-const moodItems = [
-  { tanggal: '2026-12-09', judul: 'Morning Routine & Coffee', mood: 'positif', suasana: 'tenang' },
-  { tanggal: '2026-12-09', judul: 'Modern Technology', mood: 'netral', suasana: 'fokus' },
-  { tanggal: '2026-12-10', judul: 'Healthy Nutrition', mood: 'positif', suasana: 'semangat' },
-  { tanggal: '2026-12-15', judul: 'Tugas Menumpuk', mood: 'negatif', suasana: 'lelah' }
-];
+let moodItems = [];
 
 const moodMonth = document.getElementById('mood-month');
 const moodDays = document.getElementById('mood-days');
@@ -73,4 +68,25 @@ const changeMonth = step => {
 document.getElementById('mood-prev').addEventListener('click', () => changeMonth(-1));
 document.getElementById('mood-next').addEventListener('click', () => changeMonth(1));
 
-renderMoodCalendar();
+const loadMoodItems = async () => {
+  try {
+    const response = await fetch('handlers/mood-data.php');
+    const data = await response.json();
+
+    moodItems = data.items;
+
+    if (moodItems.length > 0) {
+      const [year, month] = moodItems[moodItems.length - 1].tanggal.split('-');
+
+      shownMonth.setFullYear(Number(year), Number(month) - 1, 1);
+    }
+
+    renderMoodCalendar();
+    if (moodItems.length === 0) moodDetail.textContent = 'No mood data yet.';
+  } catch (error) {
+    renderMoodCalendar();
+    moodDetail.textContent = 'Mood data could not be loaded.';
+  }
+};
+
+loadMoodItems();
