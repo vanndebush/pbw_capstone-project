@@ -80,31 +80,27 @@
           <h2 class="text-center display-6 fw-bold">Articles</h2>
         </div>
       </div>
+      <?php
+        $query = 'SELECT * FROM articles ORDER BY tanggal DESC';
+        $articles = $conn->query($query)->fetch_all(MYSQLI_ASSOC);
+        $tags_by_article = get_tags_by_article($conn);
+        $all_tags = array_unique(array_merge(...array_values($tags_by_article)));
+        sort($all_tags);
+      ?>
+      <?php if (!empty($all_tags)) : ?>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+          <button type="button" class="tag-filter btn btn-sm btn-primary" data-tag="" aria-pressed="true">All</button>
+          <?php foreach ($all_tags as $tag) : ?>
+            <button type="button" class="tag-filter btn btn-sm btn-secondary" data-tag="<?= e($tag); ?>" aria-pressed="false"><?= e($tag); ?></button>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
       <div class="row justify-content-center row-gap-4 column-gap-0">
         <?php
-          $query = 'SELECT * FROM articles ORDER BY tanggal DESC';
-          $articles = $conn->query($query)->fetch_all(MYSQLI_ASSOC);
-          $tags_by_article = get_tags_by_article($conn);
-          $all_tags = array_unique(array_merge(...array_values($tags_by_article)));
-          sort($all_tags);
-            ?>
-            <?php if (!empty($all_tags)) : ?>
-              <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-                <button type="button" class="tag-filter btn btn-sm btn-primary" data-tag="" aria-pressed="true">All</button>
-                <?php foreach ($all_tags as $tag) : ?>
-                  <button type="button" class="tag-filter btn btn-sm btn-secondary" data-tag="<?= e($tag); ?>" aria-pressed="false"><?= e($tag); ?></button>
-                <?php endforeach; ?>
-              </div>
-            <?php endif; ?>
-            <div class="row justify-content-center row-gap-4 column-gap-0">
-              <?php
-
           foreach ($articles as $article) :
             $tags = $tags_by_article[$article['id']] ?? [];
         ?>
-          <div class="article-item col-12 col-sm-6 col-md-4" data-tags="<?= e(json_encode($tags)); ?>"></div>
-
-          <div class="col-12 col-sm-6 col-md-4">
+          <div class="article-item col-12 col-sm-6 col-md-4" data-tags="<?= e(json_encode($tags)); ?>">
             <div class="card">
               <?php if (image_exists($article['gambar'])) : ?>
                 <img src="assets/images/thumbnails/<?= e($article['gambar']); ?>" class="card-img-top img-fluid" alt="<?= e($article['judul']); ?>">
