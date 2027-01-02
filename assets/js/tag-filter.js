@@ -1,7 +1,7 @@
 const filterButtons = document.querySelectorAll('.tag-filter');
 const articleItems = document.querySelectorAll('.article-item');
 
-const filterArtigitcles = tag => {
+const filterArticles = tag => {
   articleItems.forEach(item => {
     const tags = JSON.parse(item.dataset.tags);
 
